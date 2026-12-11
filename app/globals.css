@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), ui-serif, Georgia, serif;
+
+  --color-mint: #6C824B;
+  --color-ivory: #DFBF9B;
+  --color-oak: #C08A56;
+  --color-ceiling: #EDE6E1;
+  --color-forest: #25311F;
+  --color-offwhite: #F7F4EE;
+  --color-charcoal: #262720;
+  --color-muted: #77756C;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F7F4EE;
+    color: #262720;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #F7F4EE;
+    color: #262720;
+  }
+}
+
+html[data-qr-splash="1"] body {
+  background-color: #25311F;
+  overflow: hidden;
+}
+
+html[data-qr-splash="1"] #main-content,
+html[data-qr-splash="1"] header,
+html[data-qr-splash="1"] footer {
+  visibility: hidden;
+}
+
+.fluted-mint-texture {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.04) 0px,
+    rgba(255, 255, 255, 0.04) 6px,
+    rgba(0, 0, 0, 0.08) 6px,
+    rgba(0, 0, 0, 0.08) 12px
+  );
+}
+
+.fluted-ivory-texture {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.14) 0px,
+    rgba(255, 255, 255, 0.14) 5px,
+    rgba(192, 138, 86, 0.08) 5px,
+    rgba(192, 138, 86, 0.08) 10px
+  );
+}
