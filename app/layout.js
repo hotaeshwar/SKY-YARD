@@ -30,7 +30,7 @@ export const metadata = {
     "Restaurant Reservations",
   ],
   alternates: {
-    canonical: "/",
+    canonical: "https://skyyard.buildingindiadigital.com",
   },
   icons: {
     icon: [{ url: "/images/skyyard-logo.png", type: "image/png" }],
@@ -41,7 +41,7 @@ export const metadata = {
     title: "The Sky Yard | Fine Dine, Bar, Lounge & Cafe",
     description:
       "Elevate your evenings at The Sky Yard — exceptional dining, crafted drinks, relaxed conversations, and memorable hospitality experiences.",
-    url: "/",
+    url: "https://skyyard.buildingindiadigital.com",
     siteName: "The Sky Yard",
     type: "website",
     images: [

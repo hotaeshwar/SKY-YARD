@@ -146,7 +146,7 @@ export default function Menu({ lanIp = "", initialDigitalMenu = false }) {
       isLocalhost && lanIp
         ? `${window.location.protocol}//${lanIp}${port}`
         : window.location.origin;
-    const menuUrl = `${origin}/?menu=digital`;
+    const menuUrl = `${origin}?menu=digital`;
 
     QRCode.toString(
       menuUrl,
