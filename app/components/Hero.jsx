@@ -1,15 +1,109 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { ChevronDown } from "lucide-react";
 import { scrollToSection } from "@/app/lib/scroll";
 import Reveal from "@/app/components/Reveal";
 
+function detectIsIPad(width, height) {
+  if (typeof navigator === "undefined" || typeof document === "undefined") {
+    return false;
+  }
+  return (
+    (width === 768 && height === 1024) ||
+    (width === 820 && height === 1180) ||
+    (width === 834 && height === 1194) ||
+    (width === 1024 && height === 1366) ||
+    (height === 768 && width === 1024) ||
+    (height === 820 && width === 1180) ||
+    (height === 834 && width === 1194) ||
+    (height === 1024 && width === 1366) ||
+    navigator.userAgent.includes("iPad") ||
+    (navigator.userAgent.includes("Macintosh") && "ontouchend" in document)
+  );
+}
+
 export default function Hero() {
+  const [heroStyle, setHeroStyle] = useState({
+    height: "100svh",
+    minHeight: "560px",
+    objectPosition: "center center",
+  });
+
+  useEffect(() => {
+    const updateHeroMetrics = () => {
+      const width = window.innerWidth;
+      const height = window.innerHeight;
+      const isIPad = detectIsIPad(width, height);
+      const screenRatio = width / Math.max(height, 1);
+      const imageRatio = 4 / 3; // SKYENTRANCE.jpeg natural aspect ratio
+
+      let containerHeight = "100svh";
+      let minHeight = "560px";
+
+      if (width < 768 && !isIPad) {
+        // Mobile phones (portrait & compact landscape)
+        containerHeight = `${Math.max(Math.min(height * 0.92, 740), 560)}px`;
+        minHeight = "560px";
+      } else if (isIPad) {
+        // iPad Mini, Air, Pro (portrait & landscape)
+        containerHeight =
+          width > height
+            ? "100svh"
+            : `${Math.max(Math.min(width * 0.78, height * 0.72), 600)}px`;
+        minHeight = "580px";
+      } else if (width < 1024) {
+        // Other tablets & small viewports
+        containerHeight = `${Math.max(Math.min(height * 0.82, 700), 560)}px`;
+        minHeight = "560px";
+      }
+
+      const objectPosition = isIPad
+        ? "center center"
+        : screenRatio > imageRatio
+          ? "center center"
+          : "center 40%";
+
+      setHeroStyle({
+        height: containerHeight,
+        minHeight,
+        objectPosition,
+      });
+    };
+
+    updateHeroMetrics();
+
+    let resizeTimer;
+    const handleResize = () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(updateHeroMetrics, 250);
+    };
+
+    const handleOrientation = () => {
+      setTimeout(updateHeroMetrics, 350);
+    };
+
+    window.addEventListener("resize", handleResize, { passive: true });
+    window.addEventListener("orientationchange", handleOrientation, {
+      passive: true,
+    });
+
+    return () => {
+      clearTimeout(resizeTimer);
+      window.removeEventListener("resize", handleResize);
+      window.removeEventListener("orientationchange", handleOrientation);
+    };
+  }, []);
+
   return (
     <section
       id="home"
-      className="relative flex min-h-[100svh] w-full items-center justify-center overflow-hidden bg-[#25311F]"
+      style={{
+        height: heroStyle.height,
+        minHeight: heroStyle.minHeight,
+      }}
+      className="relative flex w-full items-center justify-center overflow-hidden bg-[#25311F]"
     >
       {/* Background Venue Entrance Photograph */}
       <Image
@@ -18,7 +112,8 @@ export default function Hero() {
         fill
         priority
         sizes="100vw"
-        className="object-cover object-center scale-[1.01]"
+        style={{ objectPosition: heroStyle.objectPosition }}
+        className="object-cover scale-[1.01]"
       />
 
       {/* Balanced Subtle Overlay for photography clarity and text legibility */}
