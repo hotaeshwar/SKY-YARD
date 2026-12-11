@@ -32,6 +32,11 @@ export const metadata = {
   alternates: {
     canonical: "/",
   },
+  icons: {
+    icon: [{ url: "/images/skyyard-logo.png", type: "image/png" }],
+    shortcut: ["/images/skyyard-logo.png"],
+    apple: [{ url: "/images/skyyard-logo.png", type: "image/png" }],
+  },
   openGraph: {
     title: "The Sky Yard | Fine Dine, Bar, Lounge & Cafe",
     description:
