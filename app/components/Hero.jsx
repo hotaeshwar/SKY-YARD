@@ -116,14 +116,14 @@ export default function Hero() {
         className="object-cover scale-[1.01]"
       />
 
-      {/* Balanced Subtle Overlay for photography clarity and text legibility */}
+      {/* Balanced Overlay for photography clarity, logo visibility, and text legibility */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-b from-[#25311F]/65 via-[#25311F]/35 to-[#25311F]/68"
+        className="absolute inset-0 bg-gradient-to-b from-[#25311F]/75 via-[#25311F]/45 to-[#25311F]/78"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-r from-[#25311F]/55 via-transparent to-[#25311F]/35"
+        className="absolute inset-0 bg-gradient-to-r from-[#25311F]/65 via-[#25311F]/20 to-[#25311F]/45"
       />
 
       {/* Content */}
