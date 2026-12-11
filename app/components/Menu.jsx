@@ -121,7 +121,6 @@ const MENU_CATEGORIES = [
 
 export default function Menu({ lanIp = "", initialDigitalMenu = false }) {
   const [qrSvg, setQrSvg] = useState("");
-  const [qrUrl, setQrUrl] = useState("");
   const [menuStage, setMenuStage] = useState(
     initialDigitalMenu ? "splash" : "closed"
   ); // "closed" | "splash" | "menu"
@@ -147,7 +146,6 @@ export default function Menu({ lanIp = "", initialDigitalMenu = false }) {
         ? `${window.location.protocol}//${lanIp}${port}`
         : window.location.origin;
     const menuUrl = `${origin}/?menu=digital`;
-    setQrUrl(menuUrl);
 
     QRCode.toString(
       menuUrl,
@@ -291,11 +289,6 @@ export default function Menu({ lanIp = "", initialDigitalMenu = false }) {
                 Point your phone camera at this QR code to display the full
                 menu list on your screen.
               </p>
-              {qrUrl && (
-                <p className="mt-2 truncate text-[10px] tracking-wide text-[#DFBF9B]/65">
-                  {qrUrl}
-                </p>
-              )}
             </div>
           </div>
         </div>
