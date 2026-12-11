@@ -1,4 +1,5 @@
 import { Clock, Mail, MapPin, Phone, Instagram, Globe } from "lucide-react";
+import Reveal from "@/app/components/Reveal";
 
 export default function Contact() {
   return (
@@ -9,7 +10,7 @@ export default function Contact() {
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 min-[820px]:px-12 min-[1280px]:px-16">
         <div className="grid grid-cols-1 gap-12 min-[1024px]:grid-cols-12">
           {/* Contact Information */}
-          <div className="space-y-8 min-[1024px]:col-span-6">
+          <Reveal delay={0} className="space-y-8 min-[1024px]:col-span-6">
             <div className="space-y-3">
               <p className="text-xs font-semibold tracking-[0.22em] uppercase text-[#6C824B]">
                 Visit &amp; Connect
@@ -93,10 +94,10 @@ export default function Contact() {
                 </div>
               </div>
             </div>
-          </div>
+          </Reveal>
 
           {/* Architectural Map Placeholder */}
-          <div className="min-[1024px]:col-span-6">
+          <Reveal delay={150} className="min-[1024px]:col-span-6">
             <div className="relative flex h-full min-h-[340px] flex-col justify-between overflow-hidden rounded-sm border border-[#C08A56]/45 bg-[#25311F] p-8 text-[#F7F4EE]">
               <div
                 aria-hidden="true"
@@ -129,7 +130,7 @@ export default function Contact() {
                 <span>Placeholder Map Canvas</span>
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

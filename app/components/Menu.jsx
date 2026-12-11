@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import QRCode from "qrcode";
 import { QrCode, Smartphone, X } from "lucide-react";
+import Reveal from "@/app/components/Reveal";
 
 const MENU_CATEGORIES = [
   {
@@ -210,7 +211,7 @@ export default function Menu({ lanIp = "", initialDigitalMenu = false }) {
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 min-[820px]:px-12 min-[1280px]:px-16">
         <div className="grid grid-cols-1 items-center gap-10 rounded-sm border border-[#C08A56]/40 bg-[#DFBF9B]/30 p-6 sm:p-10 min-[820px]:grid-cols-12 min-[1024px]:p-14">
           {/* Left: Editorial QR Menu Introduction */}
-          <div className="space-y-6 min-[820px]:col-span-7">
+          <Reveal delay={0} className="space-y-6 min-[820px]:col-span-7">
             <div className="space-y-3">
               <p className="text-xs font-semibold tracking-[0.22em] uppercase text-[#6C824B]">
                 Digital QR Menu
@@ -255,10 +256,10 @@ export default function Menu({ lanIp = "", initialDigitalMenu = false }) {
                 Illustrative sample selections · Seasonal curation
               </span>
             </div>
-          </div>
+          </Reveal>
 
           {/* Right: Scannable QR Card */}
-          <div className="flex justify-center min-[820px]:col-span-5 min-[820px]:justify-end">
+          <Reveal delay={160} className="flex justify-center min-[820px]:col-span-5 min-[820px]:justify-end">
             <div className="w-full max-w-[320px] rounded-sm border border-[#C08A56]/55 bg-[#25311F] p-6 text-center text-[#F7F4EE] shadow-lg">
               <div className="flex items-center justify-center gap-2 text-[#DFBF9B]">
                 <QrCode className="h-4 w-4" aria-hidden="true" />
@@ -290,7 +291,7 @@ export default function Menu({ lanIp = "", initialDigitalMenu = false }) {
                 menu list on your screen.
               </p>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
 

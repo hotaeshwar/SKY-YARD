@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Reveal from "@/app/components/Reveal";
 
 const MATERIALS = [
   {
@@ -35,30 +36,30 @@ export default function Ambience() {
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 min-[820px]:px-12 min-[1280px]:px-16">
         <div className="grid grid-cols-1 gap-12 min-[1024px]:grid-cols-12 min-[1024px]:items-end">
-          <div className="space-y-4 min-[1024px]:col-span-6">
+          <Reveal delay={0} className="space-y-4 min-[1024px]:col-span-6">
             <p className="text-xs font-semibold tracking-[0.22em] uppercase text-[#DFBF9B]">
               Architecture &amp; Atmosphere
             </p>
             <h2 className="font-serif text-3xl font-semibold leading-[1.12] text-[#F7F4EE] sm:text-4xl min-[1194px]:text-5xl">
               Where Every Moment Feels Different.
             </h2>
-          </div>
+          </Reveal>
 
-          <p className="text-sm leading-relaxed text-[#EDE6E1]/85 sm:text-base min-[1024px]:col-span-6">
-            From the illuminated stone archway at arrival to the fluted mint
-            green bar, ivory grey dining arch, and open-air twilight pergola,
-            every surface at The Sky Yard is crafted to shift mood from day to
-            night.
-          </p>
+          <Reveal delay={120} className="min-[1024px]:col-span-6">
+            <p className="text-sm leading-relaxed text-[#EDE6E1]/85 sm:text-base">
+              From the illuminated stone archway at arrival to the fluted mint
+              green bar, ivory grey dining arch, and open-air twilight pergola,
+              every surface at The Sky Yard is crafted to shift mood from day to
+              night.
+            </p>
+          </Reveal>
         </div>
 
         {/* Material Palette Integration Strip */}
         <div className="mt-10 grid grid-cols-2 gap-4 min-[820px]:grid-cols-4">
-          {MATERIALS.map((mat) => (
-            <div
-              key={mat.code}
-              className="flex items-center gap-3.5 rounded-sm border border-[#C08A56]/30 bg-[#F7F4EE]/5 p-3.5"
-            >
+          {MATERIALS.map((mat, idx) => (
+            <Reveal key={mat.code} delay={150 + idx * 80}>
+              <div className="flex items-center gap-3.5 rounded-sm border border-[#C08A56]/30 bg-[#F7F4EE]/5 p-3.5">
               <span
                 aria-hidden="true"
                 className={`h-10 w-10 shrink-0 rounded-sm border border-[#F7F4EE]/20 ${mat.swatch}`}
@@ -74,7 +75,8 @@ export default function Ambience() {
                   {mat.note}
                 </p>
               </div>
-            </div>
+              </div>
+            </Reveal>
           ))}
         </div>
 

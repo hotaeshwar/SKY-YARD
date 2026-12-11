@@ -1,4 +1,5 @@
 import os from "os";
+import SplashScreen from "@/app/components/SplashScreen";
 import Navbar from "@/app/components/Navbar";
 import Hero from "@/app/components/Hero";
 import About from "@/app/components/About";
@@ -28,6 +29,7 @@ export default function HomePage() {
 
   return (
     <>
+      <SplashScreen />
       <Navbar />
       <main id="main-content">
         <Hero />

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Reveal from "@/app/components/Reveal";
 
 export default function Experiences() {
   return (
@@ -8,7 +9,7 @@ export default function Experiences() {
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 min-[820px]:px-12 min-[1280px]:px-16">
         {/* Section Header */}
-        <div className="max-w-2xl space-y-3 pb-12 min-[1024px]:pb-16">
+        <Reveal delay={0} className="max-w-2xl space-y-3 pb-12 min-[1024px]:pb-16">
           <p className="text-xs font-semibold tracking-[0.22em] uppercase text-[#6C824B]">
             Experiences
           </p>
@@ -19,11 +20,12 @@ export default function Experiences() {
             Each space is composed with its own rhythm, lighting, and material
             character — move seamlessly from one mood to the next.
           </p>
-        </div>
+        </Reveal>
 
         <div className="space-y-12 min-[1024px]:space-y-16">
           {/* 1. FINE DINING — Overlapping Ivory Grey Editorial Split */}
-          <article className="grid grid-cols-1 items-center gap-0 min-[820px]:grid-cols-12">
+          <Reveal delay={80}>
+            <article className="grid grid-cols-1 items-center gap-0 min-[820px]:grid-cols-12">
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-sm min-[820px]:col-span-7 min-[820px]:aspect-[16/11]">
               <Image
                 src="/images/SKYFINEDINE1.jpeg"
@@ -52,8 +54,10 @@ export default function Experiences() {
               </p>
             </div>
           </article>
+          </Reveal>
 
           {/* 2. THE BAR — Deep Forest Green Architectural Showcase */}
+          <Reveal delay={100}>
           <article className="overflow-hidden rounded-sm bg-[#25311F] text-[#F7F4EE] border border-[#C08A56]/30">
             <div className="grid grid-cols-1 min-[820px]:grid-cols-12">
               <div className="flex flex-col justify-center p-6 sm:p-8 min-[820px]:col-span-5 min-[1194px]:p-12">
@@ -85,8 +89,10 @@ export default function Experiences() {
               </div>
             </div>
           </article>
+          </Reveal>
 
           {/* 3. THE LOUNGE — Framed Pavilion Composition */}
+          <Reveal delay={100}>
           <article className="grid grid-cols-1 items-center gap-8 rounded-sm border border-[#6C824B]/25 bg-[#F7F4EE] p-5 sm:p-8 min-[820px]:grid-cols-12 min-[1194px]:p-10">
             <div className="relative aspect-[16/10] w-full overflow-hidden rounded-sm min-[820px]:col-span-7">
               <Image
@@ -115,8 +121,10 @@ export default function Experiences() {
               </p>
             </div>
           </article>
+          </Reveal>
 
           {/* 4. THE CAFE — Intimate Courtyard & Cabana Layout */}
+          <Reveal delay={100}>
           <article className="grid grid-cols-1 items-center gap-8 min-[820px]:grid-cols-12">
             <div className="order-2 space-y-4 rounded-sm border-l-4 border-[#C08A56] bg-[#F7F4EE] p-6 sm:p-8 min-[820px]:order-1 min-[820px]:col-span-5 min-[1194px]:p-10">
               <span className="text-xs font-semibold tracking-[0.22em] uppercase text-[#C08A56]">
@@ -147,6 +155,7 @@ export default function Experiences() {
               </div>
             </div>
           </article>
+          </Reveal>
         </div>
       </div>
     </section>

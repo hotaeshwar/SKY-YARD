@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
+import Reveal from "@/app/components/Reveal";
 
 const GALLERY_IMAGES = [
   {
@@ -92,7 +93,7 @@ export default function Gallery() {
       className="bg-[#EDE6E1] py-20 sm:py-24 min-[1024px]:py-32"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 min-[820px]:px-12 min-[1280px]:px-16">
-        <div className="flex flex-col gap-4 pb-12 min-[820px]:flex-row min-[820px]:items-end min-[820px]:justify-between">
+        <Reveal delay={0} className="flex flex-col gap-4 pb-12 min-[820px]:flex-row min-[820px]:items-end min-[820px]:justify-between">
           <div className="max-w-xl space-y-3">
             <p className="text-xs font-semibold tracking-[0.22em] uppercase text-[#6C824B]">
               Visual Tour
@@ -104,18 +105,18 @@ export default function Gallery() {
           <p className="text-xs tracking-wide text-[#77756C] sm:text-sm">
             Select any photograph to view full screen.
           </p>
-        </div>
+        </Reveal>
 
         {/* Varied-Proportion Editorial Grid */}
         <div className="grid grid-cols-1 gap-4 sm:gap-5 min-[820px]:grid-cols-12">
           {GALLERY_IMAGES.map((img, index) => (
-            <button
-              key={img.src}
-              type="button"
-              onClick={() => setSelectedIndex(index)}
-              aria-label={`Open ${img.title} in lightbox`}
-              className={`group relative overflow-hidden rounded-sm border border-[#C08A56]/30 bg-[#DFBF9B]/20 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6C824B] cursor-pointer ${img.span}`}
-            >
+            <Reveal key={img.src} delay={index * 90} className={img.span}>
+              <button
+                type="button"
+                onClick={() => setSelectedIndex(index)}
+                aria-label={`Open ${img.title} in lightbox`}
+                className="group relative h-full w-full overflow-hidden rounded-sm border border-[#C08A56]/30 bg-[#DFBF9B]/20 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6C824B] cursor-pointer"
+              >
               <Image
                 src={img.src}
                 alt={img.alt}
@@ -140,7 +141,8 @@ export default function Gallery() {
                   <Expand className="h-4 w-4" aria-hidden="true" />
                 </span>
               </div>
-            </button>
+              </button>
+            </Reveal>
           ))}
         </div>
       </div>

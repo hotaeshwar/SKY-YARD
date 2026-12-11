@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { CheckCircle2 } from "lucide-react";
+import Reveal from "@/app/components/Reveal";
 
 const INITIAL_FORM = {
   fullName: "",
@@ -40,7 +41,7 @@ export default function Reservation() {
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 min-[820px]:px-12 min-[1280px]:px-16">
         <div className="grid grid-cols-1 gap-12 rounded-sm border border-[#C08A56]/40 bg-[#DFBF9B]/30 p-6 sm:p-10 min-[1024px]:grid-cols-12 min-[1024px]:p-14">
           {/* Left Copy */}
-          <div className="flex flex-col justify-between space-y-6 min-[1024px]:col-span-5">
+          <Reveal delay={0} className="flex flex-col justify-between space-y-6 min-[1024px]:col-span-5">
             <div className="space-y-4">
               <p className="text-xs font-semibold tracking-[0.22em] uppercase text-[#6C824B]">
                 Reservations
@@ -65,10 +66,10 @@ export default function Reservation() {
                 courtyard seating.
               </p>
             </div>
-          </div>
+          </Reveal>
 
           {/* Right Form */}
-          <div className="min-[1024px]:col-span-7">
+          <Reveal delay={150} className="min-[1024px]:col-span-7">
             {submittedPreview ? (
               <div className="flex h-full flex-col justify-center space-y-5 rounded-sm border border-[#6C824B]/40 bg-[#F7F4EE] p-6 sm:p-8">
                 <div className="flex items-center gap-3 text-[#6C824B]">
@@ -272,7 +273,7 @@ export default function Reservation() {
                 </div>
               </form>
             )}
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

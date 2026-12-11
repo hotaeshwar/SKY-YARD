@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { ChevronDown } from "lucide-react";
 import { scrollToSection } from "@/app/lib/scroll";
+import Reveal from "@/app/components/Reveal";
 
 export default function Hero() {
   return (
@@ -32,42 +33,50 @@ export default function Hero() {
 
       {/* Content */}
       <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col items-start px-5 pt-36 pb-20 sm:px-8 sm:pt-40 min-[820px]:px-12 min-[1280px]:px-16">
-        <div className="max-w-2xl space-y-6 motion-safe:animate-[fadeIn_0.8s_ease-out]">
-          <div className="inline-flex flex-wrap items-center gap-x-3 gap-y-1 border-l-2 border-[#C08A56] pl-4">
-            <span className="text-xs sm:text-sm font-medium tracking-[0.26em] uppercase text-[#DFBF9B]">
-              The Sky Yard
-            </span>
-            <span className="text-xs tracking-[0.18em] uppercase text-[#EDE6E1]/80">
-              Fine Dine ✦ Bar ✦ Lounge ✦ Cafe
-            </span>
-          </div>
+        <div className="max-w-2xl space-y-6">
+          <Reveal delay={1100}>
+            <div className="inline-flex flex-wrap items-center gap-x-3 gap-y-1 border-l-2 border-[#C08A56] pl-4">
+              <span className="text-xs sm:text-sm font-medium tracking-[0.26em] uppercase text-[#DFBF9B]">
+                The Sky Yard
+              </span>
+              <span className="text-xs tracking-[0.18em] uppercase text-[#EDE6E1]/80">
+                Fine Dine ✦ Bar ✦ Lounge ✦ Cafe
+              </span>
+            </div>
+          </Reveal>
 
-          <h1 className="font-serif text-4xl font-semibold leading-[1.06] tracking-tight text-[#F7F4EE] sm:text-5xl min-[820px]:text-6xl min-[1194px]:text-7xl">
-            Elevate Your Evenings.
-          </h1>
+          <Reveal delay={1250}>
+            <h1 className="font-serif text-4xl font-semibold leading-[1.06] tracking-tight text-[#F7F4EE] sm:text-5xl min-[820px]:text-6xl min-[1194px]:text-7xl">
+              Elevate Your Evenings.
+            </h1>
+          </Reveal>
 
-          <p className="max-w-xl text-base leading-relaxed text-[#EDE6E1]/90 sm:text-lg min-[1024px]:text-xl">
-            An elevated destination for exceptional dining, crafted drinks,
-            relaxed conversations and memorable experiences.
-          </p>
+          <Reveal delay={1400}>
+            <p className="max-w-xl text-base leading-relaxed text-[#EDE6E1]/90 sm:text-lg min-[1024px]:text-xl">
+              An elevated destination for exceptional dining, crafted drinks,
+              relaxed conversations and memorable experiences.
+            </p>
+          </Reveal>
 
-          <div className="flex flex-wrap items-center gap-4 pt-2">
-            <button
-              type="button"
-              onClick={() => scrollToSection("experiences")}
-              className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#6C824B] px-7 py-3.5 text-xs font-semibold tracking-[0.18em] uppercase text-[#F7F4EE] shadow-lg transition-all duration-200 hover:bg-[#5b6f3e] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DFBF9B] cursor-pointer"
-            >
-              Discover Experiences
-            </button>
+          <Reveal delay={1550}>
+            <div className="flex flex-wrap items-center gap-4 pt-2">
+              <button
+                type="button"
+                onClick={() => scrollToSection("experiences")}
+                className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#6C824B] px-7 py-3.5 text-xs font-semibold tracking-[0.18em] uppercase text-[#F7F4EE] shadow-lg transition-all duration-200 hover:bg-[#5b6f3e] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DFBF9B] cursor-pointer"
+              >
+                Discover Experiences
+              </button>
 
-            <button
-              type="button"
-              onClick={() => scrollToSection("reservation")}
-              className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-[#DFBF9B]/75 bg-[#25311F]/55 px-7 py-3.5 text-xs font-semibold tracking-[0.18em] uppercase text-[#F7F4EE] backdrop-blur-sm transition-all duration-200 hover:bg-[#DFBF9B] hover:text-[#25311F] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DFBF9B] cursor-pointer"
-            >
-              Reserve a Table
-            </button>
-          </div>
+              <button
+                type="button"
+                onClick={() => scrollToSection("reservation")}
+                className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-[#DFBF9B]/75 bg-[#25311F]/55 px-7 py-3.5 text-xs font-semibold tracking-[0.18em] uppercase text-[#F7F4EE] backdrop-blur-sm transition-all duration-200 hover:bg-[#DFBF9B] hover:text-[#25311F] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DFBF9B] cursor-pointer"
+              >
+                Reserve a Table
+              </button>
+            </div>
+          </Reveal>
         </div>
       </div>
 
