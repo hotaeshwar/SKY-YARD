@@ -1,134 +1,49 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import QRCode from "qrcode";
-import { QrCode, Smartphone, X } from "lucide-react";
+import { QrCode, Search, Smartphone, X } from "lucide-react";
 import Reveal from "@/app/components/Reveal";
+import { MENU_GROUPS } from "@/app/data/menuData";
 
-const MENU_CATEGORIES = [
-  {
-    id: "fine-dining",
-    label: "Fine Dining",
-    subtitle: "Seasonal plates & wood-fired mains",
-    items: [
-      {
-        name: "Charred Heirloom Cauliflower & Herb Veloute",
-        description: "Toasted pine nuts, truffle oil drizzle, crisp sage leaves.",
-        tag: "Starter",
-      },
-      {
-        name: "Burrata, Fig & Pistachio Tartine",
-        description: "Artisanal sourdough, aged balsamic glaze, micro basil.",
-        tag: "Starter",
-      },
-      {
-        name: "Herb-Crusted Pan-Seared Sea Bass",
-        description: "Saffron fennel puree, blistered cherry tomatoes, citrus jus.",
-        tag: "Main Course",
-      },
-      {
-        name: "Wild Mushroom & Aged Parmesan Risotto",
-        description: "Slow-simmered arborio rice, roasted garlic confit, thyme butter.",
-        tag: "Main Course",
-      },
-      {
-        name: "Slow-Braised Lamb Shank",
-        description: "Creamy polenta, rosemary reduction, glazed baby carrots.",
-        tag: "Chef Signature",
-      },
-      {
-        name: "Dark Chocolate & Espresso Ganache Tart",
-        description: "Salted caramel tuile, Madagascar vanilla bean gelato.",
-        tag: "Dessert",
-      },
-    ],
-  },
-  {
-    id: "bar-cocktails",
-    label: "Bar & Cocktails",
-    subtitle: "Signature infusions & classic pours",
-    items: [
-      {
-        name: "The Mint Fluted Collins",
-        description: "Botanical gin, garden mint cordial, cucumber ribbon, tonic mist.",
-        tag: "House Signature",
-      },
-      {
-        name: "Oak & Amber Old Fashioned",
-        description: "Small-batch bourbon, smoked oak bitters, demerara, orange peel.",
-        tag: "Classic",
-      },
-      {
-        name: "Twilight Courtyard Spritz",
-        description: "Elderflower liqueur, ruby grapefruit, prosecco, rosemary sprig.",
-        tag: "Aperitif",
-      },
-      {
-        name: "Spiced Saffron Margarita",
-        description: "Reposado tequila, saffron agave, fresh lime, smoked salt rim.",
-        tag: "House Signature",
-      },
-      {
-        name: "Velvet Espresso Martini",
-        description: "Single-origin cold brew, vanilla vodka, dark cacao crema.",
-        tag: "After Dinner",
-      },
-      {
-        name: "Zero-Proof Botanical Highball",
-        description: "Distilled juniper botanicals, green cardamom, crisp ginger ale.",
-        tag: "Zero Proof",
-      },
-    ],
-  },
-  {
-    id: "cafe-refreshments",
-    label: "Cafe & Refreshments",
-    subtitle: "Specialty coffees, teas & daytime plates",
-    items: [
-      {
-        name: "Single-Origin Pour Over",
-        description: "Hand-brewed medium roast with notes of toasted hazelnut and cocoa.",
-        tag: "Coffee",
-      },
-      {
-        name: "Iced Honey Oat Cortado",
-        description: "Double ristretto, wildflower honey, chilled barista oat milk.",
-        tag: "Coffee",
-      },
-      {
-        name: "Ceremonial Matcha & Vanilla Cloud",
-        description: "First-harvest green tea whisked over ice with lightly sweet cream.",
-        tag: "Tea",
-      },
-      {
-        name: "Avocado & Poached Egg Brioche",
-        description: "Chili oil, toasted sesame, pickled shallots, herb salad.",
-        tag: "All-Day",
-      },
-      {
-        name: "Warm Almond Croissant",
-        description: "Flaky laminated pastry filled with roasted almond frangipane.",
-        tag: "Bakery",
-      },
-      {
-        name: "Citrus & Mint Sparkling Cooler",
-        description: "Freshly pressed kaffir lime, garden mint, sparkling mineral water.",
-        tag: "Refreshment",
-      },
-    ],
-  },
+const DIET_FILTERS = [
+  { id: "all", label: "All" },
+  { id: "veg", label: "Veg" },
+  { id: "egg", label: "Egg" },
+  { id: "non-veg", label: "Non-Veg" },
 ];
+
+function DietBadge({ diet }) {
+  const styles =
+    diet === "veg"
+      ? { border: "border-[#3B7A3E]", dot: "bg-[#3B7A3E]", label: "Vegetarian" }
+      : diet === "egg"
+        ? { border: "border-[#B4781E]", dot: "bg-[#B4781E]", label: "Contains Egg" }
+        : { border: "border-[#9B2C2C]", dot: "bg-[#9B2C2C]", label: "Non-Vegetarian" };
+
+  return (
+    <span
+      title={styles.label}
+      aria-label={styles.label}
+      className={`inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-[2px] border ${styles.border}`}
+    >
+      <span className={`h-1.5 w-1.5 rounded-full ${styles.dot}`} />
+    </span>
+  );
+}
 
 export default function Menu({ lanIp = "", initialDigitalMenu = false }) {
   const [qrSvg, setQrSvg] = useState("");
   const [menuStage, setMenuStage] = useState(
     initialDigitalMenu ? "splash" : "closed"
   ); // "closed" | "splash" | "menu"
-  const [activeTab, setActiveTab] = useState("fine-dining");
+  const [activeGroup, setActiveGroup] = useState(MENU_GROUPS[0].id);
+  const [dietFilter, setDietFilter] = useState("all");
+  const [searchQuery, setSearchQuery] = useState("");
 
-  const openDigitalMenu = (tabId) => {
-    if (tabId) setActiveTab(tabId);
+  const openDigitalMenu = (groupId) => {
+    if (groupId) setActiveGroup(groupId);
     setMenuStage("splash");
   };
 
@@ -200,8 +115,28 @@ export default function Menu({ lanIp = "", initialDigitalMenu = false }) {
     };
   }, [menuStage]);
 
-  const currentCategory =
-    MENU_CATEGORIES.find((cat) => cat.id === activeTab) || MENU_CATEGORIES[0];
+  const visibleSections = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+    const sourceSections = query
+      ? MENU_GROUPS.flatMap((group) => group.sections)
+      : (MENU_GROUPS.find((g) => g.id === activeGroup) || MENU_GROUPS[0]).sections;
+
+    return sourceSections
+      .map((section) => {
+        const filteredItems = section.items.filter((item) => {
+          const matchesDiet = dietFilter === "all" || item.diet === dietFilter;
+          if (!matchesDiet) return false;
+          if (!query) return true;
+          return (
+            item.name.toLowerCase().includes(query) ||
+            item.description.toLowerCase().includes(query) ||
+            section.title.toLowerCase().includes(query)
+          );
+        });
+        return { ...section, items: filteredItems };
+      })
+      .filter((section) => section.items.length > 0);
+  }, [activeGroup, dietFilter, searchQuery]);
 
   return (
     <section
@@ -224,21 +159,21 @@ export default function Menu({ lanIp = "", initialDigitalMenu = false }) {
             <div className="h-[1px] w-14 bg-[#C08A56]" aria-hidden="true" />
 
             <p className="max-w-xl text-sm leading-relaxed text-[#262720]/85 sm:text-base">
-              Explore our curated Fine Dining, Bar &amp; Cocktails, and Cafe
-              selections directly on your device. Scan the table QR code to
-              open the full digital menu list, or preview it right here.
+              Desi Soul. Global Flavours. Explore all 32 sections of The Sky
+              Yard menu — from Crunch Factory, Egg-O-Mania, and Garden Tandoor
+              to Wok, Wood-Fired Pizzas, Indian Mains, and Refreshments.
             </p>
 
             {/* Quick Category Pills */}
-            <div className="flex flex-wrap gap-2.5">
-              {MENU_CATEGORIES.map((category) => (
+            <div className="flex flex-wrap gap-2">
+              {MENU_GROUPS.map((group) => (
                 <button
-                  key={category.id}
+                  key={group.id}
                   type="button"
-                  onClick={() => openDigitalMenu(category.id)}
-                  className="rounded-full border border-[#C08A56]/45 bg-[#EDE6E1] px-5 py-2 text-xs font-semibold tracking-[0.14em] uppercase text-[#25311F] transition-colors hover:border-[#6C824B] hover:bg-[#6C824B] hover:text-[#F7F4EE] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6C824B] cursor-pointer"
+                  onClick={() => openDigitalMenu(group.id)}
+                  className="rounded-full border border-[#C08A56]/45 bg-[#EDE6E1] px-4 py-2 text-xs font-semibold tracking-[0.12em] uppercase text-[#25311F] transition-colors hover:border-[#6C824B] hover:bg-[#6C824B] hover:text-[#F7F4EE] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6C824B] cursor-pointer"
                 >
-                  {category.label}
+                  {group.label}
                 </button>
               ))}
             </div>
@@ -250,16 +185,19 @@ export default function Menu({ lanIp = "", initialDigitalMenu = false }) {
                 className="inline-flex min-h-[48px] items-center gap-2.5 rounded-full bg-[#6C824B] px-7 py-3.5 text-xs font-semibold tracking-[0.18em] uppercase text-[#F7F4EE] shadow-sm transition-colors hover:bg-[#5b6f3e] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6C824B] cursor-pointer"
               >
                 <Smartphone className="h-4 w-4" aria-hidden="true" />
-                <span>Open Digital Menu List</span>
+                <span>Open Complete Menu</span>
               </button>
               <span className="text-xs text-[#77756C]">
-                Illustrative sample selections · Seasonal curation
+                32 curated sections · Prices in INR
               </span>
             </div>
           </Reveal>
 
           {/* Right: Scannable QR Card */}
-          <Reveal delay={160} className="flex justify-center min-[820px]:col-span-5 min-[820px]:justify-end">
+          <Reveal
+            delay={160}
+            className="flex justify-center min-[820px]:col-span-5 min-[820px]:justify-end"
+          >
             <div className="w-full max-w-[320px] rounded-sm border border-[#C08A56]/55 bg-[#25311F] p-6 text-center text-[#F7F4EE] shadow-lg">
               <div className="flex items-center justify-center gap-2 text-[#DFBF9B]">
                 <QrCode className="h-4 w-4" aria-hidden="true" />
@@ -287,15 +225,15 @@ export default function Menu({ lanIp = "", initialDigitalMenu = false }) {
                 The Sky Yard
               </p>
               <p className="mt-1 text-xs leading-relaxed text-[#EDE6E1]/80">
-                Point your phone camera at this QR code to display the full
-                menu list on your screen.
+                Point your phone camera at this QR code to display the complete
+                menu on your screen.
               </p>
             </div>
           </Reveal>
         </div>
       </div>
 
-      {/* Logo Splash + Rounded Loading Animation -> Digital Menu List */}
+      {/* Logo Splash + Rounded Loading Animation -> Complete Digital Menu */}
       {menuStage === "splash" && (
         <div
           role="status"
@@ -327,8 +265,8 @@ export default function Menu({ lanIp = "", initialDigitalMenu = false }) {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="The Sky Yard Digital Menu"
-          className="fixed inset-0 z-50 flex items-end justify-center bg-[#25311F]/85 backdrop-blur-sm sm:items-center sm:p-6"
+          aria-label="The Sky Yard Complete Digital Menu"
+          className="fixed inset-0 z-50 flex items-end justify-center bg-[#25311F]/85 backdrop-blur-sm sm:items-center sm:p-4 min-[1024px]:p-6"
         >
           <div
             onClick={() => setMenuStage("closed")}
@@ -336,15 +274,15 @@ export default function Menu({ lanIp = "", initialDigitalMenu = false }) {
             aria-hidden="true"
           />
 
-          <div className="relative z-10 flex max-h-[90svh] w-full max-w-3xl flex-col overflow-hidden rounded-t-md border border-[#C08A56]/50 bg-[#F7F4EE] shadow-2xl sm:rounded-sm">
+          <div className="relative z-10 flex max-h-[92svh] w-full max-w-5xl flex-col overflow-hidden rounded-t-xl border border-[#C08A56]/50 bg-[#F7F4EE] shadow-2xl sm:rounded-sm">
             {/* Modal Header */}
             <div className="flex items-center justify-between border-b border-[#C08A56]/35 bg-[#25311F] px-5 py-4 text-[#F7F4EE] sm:px-8">
               <div>
                 <p className="text-[10px] font-semibold tracking-[0.22em] uppercase text-[#DFBF9B]">
-                  The Sky Yard · Digital Menu
+                  Sky Yard · Garden • Lounge • Social Dining
                 </p>
-                <h3 className="font-serif text-2xl font-semibold">
-                  Curated Selections
+                <h3 className="font-serif text-2xl font-semibold sm:text-3xl">
+                  The Complete Menu
                 </h3>
               </div>
               <button
@@ -357,61 +295,148 @@ export default function Menu({ lanIp = "", initialDigitalMenu = false }) {
               </button>
             </div>
 
-            {/* Category Tabs inside Digital Menu */}
-            <div
-              role="tablist"
-              aria-label="Digital menu categories"
-              className="flex flex-wrap gap-2 border-b border-[#C08A56]/30 bg-[#EDE6E1] px-5 py-3 sm:px-8"
-            >
-              {MENU_CATEGORIES.map((category) => {
-                const isSelected = category.id === activeTab;
-                return (
-                  <button
-                    key={category.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isSelected}
-                    onClick={() => setActiveTab(category.id)}
-                    className={`min-h-[40px] rounded-full px-5 py-2 text-xs font-semibold tracking-[0.14em] uppercase transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6C824B] ${
-                      isSelected
-                        ? "bg-[#6C824B] text-[#F7F4EE]"
-                        : "bg-[#F7F4EE] text-[#25311F] hover:bg-[#DFBF9B]/55"
-                    }`}
-                  >
-                    {category.label}
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Scrollable Price-Free Menu List */}
-            <div className="overflow-y-auto px-5 py-6 sm:px-8 sm:py-8">
-              <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2 border-b border-[#C08A56]/30 pb-3">
-                <h4 className="font-serif text-2xl font-semibold text-[#25311F]">
-                  {currentCategory.label}
-                </h4>
-                <span className="text-xs text-[#77756C]">
-                  {currentCategory.subtitle}
-                </span>
+            {/* Search & Dietary Filter Bar */}
+            <div className="flex flex-col gap-3 border-b border-[#C08A56]/25 bg-[#EDE6E1] px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+              <div className="relative flex-1 max-w-md">
+                <Search
+                  className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#77756C]"
+                  aria-hidden="true"
+                />
+                <input
+                  type="search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search dishes, flavours, or sections..."
+                  aria-label="Search menu items"
+                  className="w-full rounded-full border border-[#C08A56]/45 bg-[#F7F4EE] py-2 pl-10 pr-4 text-xs text-[#262720] placeholder:text-[#77756C] focus:border-[#6C824B] focus:outline-none focus:ring-2 focus:ring-[#6C824B]/30 sm:text-sm"
+                />
               </div>
 
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-x-8">
-                {currentCategory.items.map((item) => (
-                  <div
-                    key={item.name}
-                    className="border-b border-[#C08A56]/25 pb-4"
-                  >
-                    <span className="inline-block text-[10px] font-semibold tracking-[0.16em] uppercase text-[#6C824B]">
-                      {item.tag}
-                    </span>
-                    <h5 className="mt-1 font-serif text-xl font-semibold text-[#25311F]">
-                      {item.name}
-                    </h5>
-                    <p className="mt-1 text-sm leading-relaxed text-[#262720]/80">
-                      {item.description}
-                    </p>
-                  </div>
-                ))}
+              <div className="flex flex-wrap items-center gap-1.5">
+                {DIET_FILTERS.map((filter) => {
+                  const active = dietFilter === filter.id;
+                  return (
+                    <button
+                      key={filter.id}
+                      type="button"
+                      onClick={() => setDietFilter(filter.id)}
+                      className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.1em] uppercase transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6C824B] ${
+                        active
+                          ? "bg-[#25311F] text-[#F7F4EE]"
+                          : "bg-[#F7F4EE] text-[#25311F] hover:bg-[#DFBF9B]/55"
+                      }`}
+                    >
+                      {filter.id !== "all" && <DietBadge diet={filter.id} />}
+                      <span>{filter.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Category Group Tabs */}
+            {!searchQuery.trim() && (
+              <div
+                role="tablist"
+                aria-label="Menu category groups"
+                className="flex gap-2 overflow-x-auto border-b border-[#C08A56]/25 bg-[#F7F4EE] px-5 py-3 sm:px-8"
+              >
+                {MENU_GROUPS.map((group) => {
+                  const isSelected = group.id === activeGroup;
+                  return (
+                    <button
+                      key={group.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isSelected}
+                      onClick={() => setActiveGroup(group.id)}
+                      className={`shrink-0 min-h-[38px] rounded-full px-4 py-1.5 text-xs font-semibold tracking-[0.12em] uppercase transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6C824B] ${
+                        isSelected
+                          ? "bg-[#6C824B] text-[#F7F4EE]"
+                          : "bg-[#EDE6E1] text-[#25311F] hover:bg-[#DFBF9B]/55"
+                      }`}
+                    >
+                      {group.label}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            {/* Scrollable Complete Menu List */}
+            <div className="overflow-y-auto px-5 py-6 sm:px-8 sm:py-8">
+              {visibleSections.length === 0 ? (
+                <div className="py-12 text-center">
+                  <p className="font-serif text-2xl font-semibold text-[#25311F]">
+                    No matching dishes found
+                  </p>
+                  <p className="mt-2 text-sm text-[#77756C]">
+                    Try clearing your search or switching dietary filters.
+                  </p>
+                </div>
+              ) : (
+                <div className="space-y-12">
+                  {visibleSections.map((section) => (
+                    <div key={section.id}>
+                      <div className="mb-5 border-b border-[#C08A56]/40 pb-3">
+                        <span className="text-[11px] font-semibold tracking-[0.2em] uppercase text-[#6C824B]">
+                          {section.code}
+                        </span>
+                        <div className="mt-1 flex flex-wrap items-baseline justify-between gap-2">
+                          <h4 className="font-serif text-2xl font-semibold text-[#25311F] sm:text-3xl">
+                            {section.title}
+                          </h4>
+                          <span className="text-xs text-[#77756C]">
+                            {section.subtitle}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 gap-x-10 gap-y-5 min-[820px]:grid-cols-2">
+                        {section.items.map((item) => (
+                          <div
+                            key={`${section.id}-${item.name}`}
+                            className="flex flex-col justify-between border-b border-[#C08A56]/20 pb-4"
+                          >
+                            <div className="flex items-start justify-between gap-3">
+                              <div className="flex items-start gap-2.5">
+                                <span className="mt-1.5">
+                                  <DietBadge diet={item.diet} />
+                                </span>
+                                <div>
+                                  <h5 className="font-serif text-lg font-semibold leading-snug text-[#25311F] sm:text-xl">
+                                    {item.name}
+                                  </h5>
+                                  <span className="text-[11px] font-medium text-[#77756C]">
+                                    {item.portion}
+                                  </span>
+                                </div>
+                              </div>
+                              <span className="shrink-0 font-serif text-lg font-semibold text-[#25311F]">
+                                {item.price}
+                              </span>
+                            </div>
+                            <p className="mt-1.5 pl-6 text-xs leading-relaxed text-[#262720]/80 sm:text-sm">
+                              {item.description}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {/* Dietary & Tax Footer Note from Official Menu */}
+              <div className="mt-10 border-t border-[#C08A56]/35 pt-5 text-center text-xs leading-relaxed text-[#77756C]">
+                <p>
+                  Vegetarian recipes require egg-free batters, cheese and sauces
+                  suitable for vegetarians. Please inform our team of allergies
+                  and special dietary needs.
+                </p>
+                <p className="mt-1.5 font-medium text-[#25311F]">
+                  SKY YARD / ZIRAKPUR · Prices in INR • Applicable taxes extra
+                </p>
               </div>
             </div>
           </div>
