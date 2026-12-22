@@ -334,12 +334,12 @@ export default function Menu({ lanIp = "", initialDigitalMenu = false }) {
               </div>
             </div>
 
-            {/* Category Group Tabs */}
+            {/* Category Group Tabs (wrapped cleanly with zero horizontal-scroll clipping) */}
             {!searchQuery.trim() && (
               <div
                 role="tablist"
                 aria-label="Menu category groups"
-                className="shrink-0 flex gap-2 overflow-x-auto border-b border-[#C08A56]/25 bg-[#F7F4EE] px-4 py-3 sm:px-8"
+                className="shrink-0 flex flex-wrap gap-1.5 border-b border-[#C08A56]/25 bg-[#F7F4EE] px-4 py-2.5 sm:gap-2 sm:px-8 sm:py-3"
               >
                 {MENU_GROUPS.map((group) => {
                   const isSelected = group.id === activeGroup;
@@ -350,7 +350,7 @@ export default function Menu({ lanIp = "", initialDigitalMenu = false }) {
                       role="tab"
                       aria-selected={isSelected}
                       onClick={() => setActiveGroup(group.id)}
-                      className={`shrink-0 min-h-[38px] rounded-full px-4 py-1.5 text-xs font-semibold tracking-[0.12em] uppercase transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6C824B] ${
+                      className={`inline-flex items-center justify-center rounded-full px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.1em] uppercase transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6C824B] sm:px-4 sm:text-xs ${
                         isSelected
                           ? "bg-[#6C824B] text-[#F7F4EE]"
                           : "bg-[#EDE6E1] text-[#25311F] hover:bg-[#DFBF9B]/55"
