@@ -16,7 +16,7 @@ const dmSans = DM_Sans({
 });
 
 export const metadata = {
-  metadataBase: new URL("https://skyyard.buildingindiadigital.com"),
+  metadataBase: new URL("https://theskyyard.com"),
   title: "The Sky Yard | Fine Dine, Bar, Lounge & Cafe",
   description:
     "Discover The Sky Yard — an elevated hospitality destination bringing together fine dining, a refined bar, an intimate lounge, and a welcoming cafe.",
@@ -30,7 +30,7 @@ export const metadata = {
     "Restaurant Reservations",
   ],
   alternates: {
-    canonical: "https://skyyard.buildingindiadigital.com",
+    canonical: "https://theskyyard.com",
   },
   icons: {
     icon: [{ url: "/images/skyyard-logo.png", type: "image/png" }],
@@ -41,7 +41,7 @@ export const metadata = {
     title: "The Sky Yard | Fine Dine, Bar, Lounge & Cafe",
     description:
       "Elevate your evenings at The Sky Yard — exceptional dining, crafted drinks, relaxed conversations, and memorable hospitality experiences.",
-    url: "https://skyyard.buildingindiadigital.com",
+    url: "https://theskyyard.com",
     siteName: "The Sky Yard",
     type: "website",
     images: [
@@ -70,7 +70,7 @@ export default function RootLayout({ children }) {
     description:
       "An elevated hospitality destination bringing together fine dining, a refined bar, an intimate lounge, and a welcoming cafe.",
     servesCuisine: ["Contemporary Fine Dining", "Craft Cocktails", "Specialty Cafe"],
-    url: "https://skyyard.buildingindiadigital.com",
+    url: "https://theskyyard.com",
     image: "/images/SKYENTRANCE.jpeg",
     telephone: "+00 00000 00000",
     address: {

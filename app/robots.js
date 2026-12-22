@@ -6,6 +6,6 @@ export default function robots() {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://skyyard.buildingindiadigital.com/sitemap.xml",
+    sitemap: "https://theskyyard.com/sitemap.xml",
   };
 }
