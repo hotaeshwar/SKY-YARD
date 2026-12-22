@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowUp, Instagram, Mail, Phone } from "lucide-react";
+import { ArrowUp, Facebook, Instagram, Mail, Phone } from "lucide-react";
 import { scrollToSection } from "@/app/lib/scroll";
 
 const QUICK_LINKS = [
@@ -94,11 +94,27 @@ export default function Footer() {
               <p className="text-xs text-[#DFBF9B]/75">
                 Daily: 11:00 AM – 11:30 PM
               </p>
-              <div className="pt-1 flex items-center gap-3 text-xs text-[#DFBF9B]">
-                <span className="inline-flex items-center gap-1.5">
+              <div className="pt-1 flex flex-wrap items-center gap-4 text-xs text-[#DFBF9B]">
+                <a
+                  href="https://www.instagram.com/theskyyardlounge"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="The Sky Yard on Instagram"
+                  className="inline-flex items-center gap-1.5 transition-colors hover:text-[#F7F4EE] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DFBF9B] rounded-sm"
+                >
                   <Instagram className="h-4 w-4" aria-hidden="true" />
-                  @theskyyard
-                </span>
+                  <span>@theskyyardlounge</span>
+                </a>
+                <a
+                  href="https://www.facebook.com/theskyyardlounge"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="The Sky Yard on Facebook"
+                  className="inline-flex items-center gap-1.5 transition-colors hover:text-[#F7F4EE] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DFBF9B] rounded-sm"
+                >
+                  <Facebook className="h-4 w-4" aria-hidden="true" />
+                  <span>Facebook</span>
+                </a>
               </div>
             </div>
           </div>

@@ -1,4 +1,4 @@
-import { Clock, Mail, MapPin, Phone, Instagram, Globe } from "lucide-react";
+import { Clock, Facebook, Mail, MapPin, Phone, Instagram, Globe } from "lucide-react";
 import Reveal from "@/app/components/Reveal";
 
 export default function Contact() {
@@ -82,15 +82,34 @@ export default function Contact() {
                 <p className="mt-2.5 text-sm text-[#262720]/85">
                   hello@theskyyard.example.com
                 </p>
-                <div className="mt-3 flex items-center gap-3 text-xs text-[#6C824B]">
-                  <span className="inline-flex items-center gap-1.5">
+                <div className="mt-3 flex flex-wrap items-center gap-3 text-xs text-[#6C824B]">
+                  <a
+                    href="https://www.instagram.com/theskyyardlounge"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 hover:underline"
+                  >
                     <Instagram className="h-3.5 w-3.5" aria-hidden="true" />
-                    @theskyyard
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
+                    @theskyyardlounge
+                  </a>
+                  <a
+                    href="https://www.facebook.com/theskyyardlounge"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 hover:underline"
+                  >
+                    <Facebook className="h-3.5 w-3.5" aria-hidden="true" />
+                    Facebook
+                  </a>
+                  <a
+                    href="https://theskyyard.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 hover:underline"
+                  >
                     <Globe className="h-3.5 w-3.5" aria-hidden="true" />
-                    theskyyard.example.com
-                  </span>
+                    theskyyard.com
+                  </a>
                 </div>
               </div>
             </div>
