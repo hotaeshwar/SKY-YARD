@@ -57,7 +57,7 @@ export default function RootLayout({ children }) {
     servesCuisine: ["Contemporary Fine Dining", "Craft Cocktails", "Specialty Cafe"],
     url: "https://theskyyard.com",
     image: "/images/SKYENTRANCE.jpeg",
-    telephone: "+00 00000 00000",
+    telephone: "+91 6284 359 871",
     address: {
       "@type": "PostalAddress",
       streetAddress: "Address Placeholder, Sky Yard Avenue",

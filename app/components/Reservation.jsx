@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, MessageCircle } from "lucide-react";
 import Reveal from "@/app/components/Reveal";
+
+const WHATSAPP_NUMBER = "916284359871";
 
 const INITIAL_FORM = {
   fullName: "",
@@ -13,6 +15,23 @@ const INITIAL_FORM = {
   guests: "2 Guests",
   specialRequests: "",
 };
+
+function buildWhatsAppUrl(data) {
+  const lines = [
+    "Hello The Sky Yard,",
+    "I would like to request a table reservation:",
+    `• Name: ${data.fullName}`,
+    `• Phone: ${data.phone}`,
+    `• Email: ${data.email}`,
+    `• Date: ${data.date}`,
+    `• Time: ${data.time}`,
+    `• Guests: ${data.guests}`,
+  ];
+  if (data.specialRequests.trim()) {
+    lines.push(`• Special Requests: ${data.specialRequests.trim()}`);
+  }
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+}
 
 export default function Reservation() {
   const [formData, setFormData] = useState(INITIAL_FORM);
@@ -25,7 +44,10 @@ export default function Reservation() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setSubmittedPreview({ ...formData });
+    const snapshot = { ...formData };
+    setSubmittedPreview(snapshot);
+    const url = buildWhatsAppUrl(snapshot);
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
   const handleReset = () => {
@@ -80,8 +102,8 @@ export default function Reservation() {
                 </div>
                 <p className="text-sm leading-relaxed text-[#262720]/85">
                   Thank you, <span className="font-semibold">{submittedPreview.fullName}</span>.
-                  This is a demonstration reservation form — no live booking has
-                  been confirmed.
+                  Your reservation details are ready to send directly to our
+                  WhatsApp desk (+91 6284 359 871).
                 </p>
                 <dl className="grid grid-cols-1 gap-3 border-y border-[#C08A56]/30 py-4 text-xs sm:grid-cols-2">
                   <div>
@@ -111,11 +133,20 @@ export default function Reservation() {
                     </div>
                   )}
                 </dl>
-                <div>
+                <div className="flex flex-wrap items-center gap-3">
+                  <a
+                    href={buildWhatsAppUrl(submittedPreview)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#6C824B] px-7 py-3 text-xs font-semibold tracking-[0.18em] uppercase text-[#F7F4EE] transition-colors hover:bg-[#5c703f] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6C824B]"
+                  >
+                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                    <span>Send on WhatsApp</span>
+                  </a>
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="rounded-full bg-[#6C824B] px-7 py-3 text-xs font-semibold tracking-[0.18em] uppercase text-[#F7F4EE] transition-colors hover:bg-[#5c703f] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6C824B] cursor-pointer"
+                    className="rounded-full border border-[#C08A56]/60 bg-transparent px-7 py-3 text-xs font-semibold tracking-[0.18em] uppercase text-[#25311F] transition-colors hover:bg-[#EDE6E1] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6C824B] cursor-pointer"
                   >
                     Plan Another Visit
                   </button>
@@ -215,11 +246,13 @@ export default function Reservation() {
                     onChange={handleChange}
                     className="mt-1.5 w-full rounded-sm border border-[#C08A56]/45 bg-[#EDE6E1]/40 px-3.5 py-2.5 text-sm text-[#262720] focus:border-[#6C824B] focus:outline-none focus:ring-2 focus:ring-[#6C824B]/30"
                   >
+                    <option value="11:00">11:00 AM</option>
                     <option value="12:30">12:30 PM</option>
                     <option value="14:00">02:00 PM</option>
                     <option value="17:30">05:30 PM</option>
                     <option value="19:30">07:30 PM</option>
                     <option value="21:00">09:00 PM</option>
+                    <option value="22:30">10:30 PM</option>
                   </select>
                 </div>
 

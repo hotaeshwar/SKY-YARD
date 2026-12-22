@@ -85,7 +85,12 @@ export default function Footer() {
               <p>Address Placeholder, Sky Yard Courtyard</p>
               <p className="flex items-center gap-2">
                 <Phone className="h-3.5 w-3.5 text-[#C08A56]" aria-hidden="true" />
-                <span>+00 00000 00000</span>
+                <a
+                  href="tel:+916284359871"
+                  className="hover:text-[#DFBF9B] transition-colors"
+                >
+                  +91 6284 359 871
+                </a>
               </p>
               <p className="flex items-center gap-2">
                 <Mail className="h-3.5 w-3.5 text-[#C08A56]" aria-hidden="true" />

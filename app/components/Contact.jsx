@@ -51,9 +51,11 @@ export default function Contact() {
                 <p className="mt-2.5 text-sm leading-relaxed text-[#262720]/85">
                   Monday – Sunday
                   <br />
-                  Cafe: 11:00 AM – 6:00 PM
+                  11:00 AM – 11:30 PM
                   <br />
-                  Dining, Bar &amp; Lounge: 12:00 PM – 11:30 PM
+                  <span className="text-xs text-[#77756C]">
+                    Fine Dine · Bar · Lounge · Cafe
+                  </span>
                 </p>
               </div>
 
@@ -61,14 +63,26 @@ export default function Contact() {
                 <div className="flex items-center gap-2.5 text-[#6C824B]">
                   <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <h3 className="text-xs font-semibold tracking-[0.16em] uppercase text-[#25311F]">
-                    Phone
+                    Phone &amp; WhatsApp
                   </h3>
                 </div>
                 <p className="mt-2.5 text-sm text-[#262720]/85">
-                  +00 00000 00000
+                  <a
+                    href="tel:+916284359871"
+                    className="hover:text-[#6C824B] transition-colors"
+                  >
+                    +91 6284 359 871
+                  </a>
                 </p>
                 <p className="mt-1 text-xs text-[#77756C]">
-                  Reservations &amp; Private Events Placeholder
+                  <a
+                    href="https://wa.me/916284359871"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-[#6C824B] hover:underline"
+                  >
+                    Message us on WhatsApp
+                  </a>
                 </p>
               </div>
 
