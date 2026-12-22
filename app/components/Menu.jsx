@@ -38,13 +38,26 @@ export default function Menu({ lanIp = "", initialDigitalMenu = false }) {
   const [menuStage, setMenuStage] = useState(
     initialDigitalMenu ? "splash" : "closed"
   ); // "closed" | "splash" | "menu"
-  const [activeGroup, setActiveGroup] = useState(MENU_GROUPS[0].id);
+  const [activeGroup, setActiveGroup] = useState("all");
   const [dietFilter, setDietFilter] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
 
   const openDigitalMenu = (groupId) => {
-    if (groupId) setActiveGroup(groupId);
+    setActiveGroup(groupId || "all");
     setMenuStage("splash");
+  };
+
+  const handleDietChange = (nextDiet) => {
+    setDietFilter(nextDiet);
+    if (nextDiet !== "all" && activeGroup !== "all") {
+      const currentGroupObj = MENU_GROUPS.find((g) => g.id === activeGroup);
+      const hasMatches = currentGroupObj?.sections.some((sec) =>
+        sec.items.some((item) => item.diet === nextDiet)
+      );
+      if (!hasMatches) {
+        setActiveGroup("all");
+      }
+    }
   };
 
   useEffect(() => {
@@ -117,9 +130,11 @@ export default function Menu({ lanIp = "", initialDigitalMenu = false }) {
 
   const visibleSections = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
-    const sourceSections = query
-      ? MENU_GROUPS.flatMap((group) => group.sections)
-      : (MENU_GROUPS.find((g) => g.id === activeGroup) || MENU_GROUPS[0]).sections;
+    const sourceSections =
+      query || activeGroup === "all"
+        ? MENU_GROUPS.flatMap((group) => group.sections)
+        : (MENU_GROUPS.find((g) => g.id === activeGroup) || MENU_GROUPS[0])
+            .sections;
 
     return sourceSections
       .map((section) => {
@@ -319,8 +334,9 @@ export default function Menu({ lanIp = "", initialDigitalMenu = false }) {
                     <button
                       key={filter.id}
                       type="button"
-                      onClick={() => setDietFilter(filter.id)}
-                      className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.1em] uppercase transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6C824B] ${
+                      aria-pressed={active}
+                      onClick={() => handleDietChange(filter.id)}
+                      className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.1em] uppercase transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6C824B] ${
                         active
                           ? "bg-[#25311F] text-[#F7F4EE]"
                           : "bg-[#F7F4EE] text-[#25311F] hover:bg-[#DFBF9B]/55"
@@ -341,7 +357,26 @@ export default function Menu({ lanIp = "", initialDigitalMenu = false }) {
                 aria-label="Menu category groups"
                 className="shrink-0 flex flex-wrap gap-1.5 border-b border-[#C08A56]/25 bg-[#F7F4EE] px-4 py-2.5 sm:gap-2 sm:px-8 sm:py-3"
               >
-                {MENU_GROUPS.map((group) => {
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={activeGroup === "all"}
+                  onClick={() => setActiveGroup("all")}
+                  className={`inline-flex min-h-[36px] items-center justify-center rounded-full px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.1em] uppercase transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6C824B] sm:px-4 sm:text-xs ${
+                    activeGroup === "all"
+                      ? "bg-[#6C824B] text-[#F7F4EE]"
+                      : "bg-[#EDE6E1] text-[#25311F] hover:bg-[#DFBF9B]/55"
+                  }`}
+                >
+                  All Sections
+                </button>
+                {MENU_GROUPS.filter(
+                  (group) =>
+                    dietFilter === "all" ||
+                    group.sections.some((sec) =>
+                      sec.items.some((item) => item.diet === dietFilter)
+                    )
+                ).map((group) => {
                   const isSelected = group.id === activeGroup;
                   return (
                     <button
@@ -350,7 +385,7 @@ export default function Menu({ lanIp = "", initialDigitalMenu = false }) {
                       role="tab"
                       aria-selected={isSelected}
                       onClick={() => setActiveGroup(group.id)}
-                      className={`inline-flex items-center justify-center rounded-full px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.1em] uppercase transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6C824B] sm:px-4 sm:text-xs ${
+                      className={`inline-flex min-h-[36px] items-center justify-center rounded-full px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.1em] uppercase transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6C824B] sm:px-4 sm:text-xs ${
                         isSelected
                           ? "bg-[#6C824B] text-[#F7F4EE]"
                           : "bg-[#EDE6E1] text-[#25311F] hover:bg-[#DFBF9B]/55"
