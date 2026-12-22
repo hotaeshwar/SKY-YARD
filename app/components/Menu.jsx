@@ -274,14 +274,14 @@ export default function Menu({ lanIp = "", initialDigitalMenu = false }) {
             aria-hidden="true"
           />
 
-          <div className="relative z-10 flex max-h-[92svh] w-full max-w-5xl flex-col overflow-hidden rounded-t-xl border border-[#C08A56]/50 bg-[#F7F4EE] shadow-2xl sm:rounded-sm">
+          <div className="relative z-10 flex h-[100dvh] w-full max-w-5xl flex-col overflow-hidden bg-[#F7F4EE] shadow-2xl sm:h-auto sm:max-h-[92dvh] sm:rounded-sm sm:border sm:border-[#C08A56]/50">
             {/* Modal Header */}
-            <div className="flex items-center justify-between border-b border-[#C08A56]/35 bg-[#25311F] px-5 py-4 text-[#F7F4EE] sm:px-8">
+            <div className="shrink-0 flex items-center justify-between border-b border-[#C08A56]/35 bg-[#25311F] px-4 py-3.5 text-[#F7F4EE] sm:px-8 sm:py-4">
               <div>
                 <p className="text-[10px] font-semibold tracking-[0.22em] uppercase text-[#DFBF9B]">
                   Sky Yard · Garden • Lounge • Social Dining
                 </p>
-                <h3 className="font-serif text-2xl font-semibold sm:text-3xl">
+                <h3 className="font-serif text-xl font-semibold sm:text-3xl">
                   The Complete Menu
                 </h3>
               </div>
@@ -289,14 +289,14 @@ export default function Menu({ lanIp = "", initialDigitalMenu = false }) {
                 type="button"
                 onClick={() => setMenuStage("closed")}
                 aria-label="Close digital menu"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#DFBF9B]/40 text-[#F7F4EE] transition-colors hover:bg-[#6C824B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DFBF9B] cursor-pointer"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#DFBF9B]/40 text-[#F7F4EE] transition-colors hover:bg-[#6C824B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DFBF9B] cursor-pointer"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
 
             {/* Search & Dietary Filter Bar */}
-            <div className="flex flex-col gap-3 border-b border-[#C08A56]/25 bg-[#EDE6E1] px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+            <div className="shrink-0 flex flex-col gap-2.5 border-b border-[#C08A56]/25 bg-[#EDE6E1] px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-3.5">
               <div className="relative flex-1 max-w-md">
                 <Search
                   className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#77756C]"
@@ -339,7 +339,7 @@ export default function Menu({ lanIp = "", initialDigitalMenu = false }) {
               <div
                 role="tablist"
                 aria-label="Menu category groups"
-                className="flex gap-2 overflow-x-auto border-b border-[#C08A56]/25 bg-[#F7F4EE] px-5 py-3 sm:px-8"
+                className="shrink-0 flex gap-2 overflow-x-auto border-b border-[#C08A56]/25 bg-[#F7F4EE] px-4 py-3 sm:px-8"
               >
                 {MENU_GROUPS.map((group) => {
                   const isSelected = group.id === activeGroup;
@@ -364,7 +364,7 @@ export default function Menu({ lanIp = "", initialDigitalMenu = false }) {
             )}
 
             {/* Scrollable Complete Menu List */}
-            <div className="overflow-y-auto px-5 py-6 sm:px-8 sm:py-8">
+            <div className="min-h-0 flex-1 overflow-y-auto px-4 py-6 sm:px-8 sm:py-8">
               {visibleSections.length === 0 ? (
                 <div className="py-12 text-center">
                   <p className="font-serif text-2xl font-semibold text-[#25311F]">
