@@ -19,8 +19,8 @@ export default function Contact() {
                 Find Us Above the Everyday.
               </h2>
               <p className="text-sm leading-relaxed text-[#77756C] sm:text-base">
-                The details below are placeholders ready to be replaced with
-                your official venue address, phone line, and social handles.
+                Visit us in Zirakpur or reach out directly for table bookings,
+                private gazebos, and social gatherings.
               </p>
             </div>
 
@@ -33,11 +33,11 @@ export default function Contact() {
                   </h3>
                 </div>
                 <p className="mt-2.5 text-sm leading-relaxed text-[#262720]/85">
-                  Address Placeholder
+                  PR 7, Airport Lights Road,
                   <br />
-                  Sky Yard Courtyard &amp; Terrace
+                  Near Mohali, Zirakpur,
                   <br />
-                  City, State — Postal Code
+                  Punjab – 140603
                 </p>
               </div>
 
@@ -129,38 +129,32 @@ export default function Contact() {
             </div>
           </Reveal>
 
-          {/* Architectural Map Placeholder */}
+          {/* Responsive Google Maps Embed */}
           <Reveal delay={150} className="min-[1024px]:col-span-6">
-            <div className="relative flex h-full min-h-[340px] flex-col justify-between overflow-hidden rounded-sm border border-[#C08A56]/45 bg-[#25311F] p-8 text-[#F7F4EE]">
-              <div
-                aria-hidden="true"
-                className="fluted-mint-texture absolute inset-0 opacity-40"
-              />
-              <div className="relative z-10 flex items-center justify-between border-b border-[#C08A56]/30 pb-4">
+            <div className="flex h-full min-h-[340px] flex-col overflow-hidden rounded-sm border border-[#C08A56]/45 bg-[#25311F] text-[#F7F4EE] shadow-sm sm:min-h-[400px] min-[1024px]:min-h-[450px]">
+              <div className="flex items-center justify-between border-b border-[#C08A56]/30 px-5 py-3.5">
                 <span className="text-xs font-semibold tracking-[0.2em] uppercase text-[#DFBF9B]">
-                  Location Map Placeholder
+                  The Sky Yard · Zirakpur
                 </span>
-                <span className="rounded-sm bg-[#6C824B] px-3 py-1 text-[11px] font-medium tracking-wider uppercase text-[#F7F4EE]">
-                  Valet &amp; Courtyard Entry
+                <span className="rounded-full bg-[#6C824B] px-3 py-1 text-[11px] font-medium tracking-wider uppercase text-[#F7F4EE]">
+                  Location Map
                 </span>
               </div>
 
-              <div className="relative z-10 my-auto flex flex-col items-center py-10 text-center">
-                <div className="flex h-14 w-14 items-center justify-center rounded-full border border-[#DFBF9B]/50 bg-[#6C824B]/30 text-[#DFBF9B]">
-                  <MapPin className="h-6 w-6" aria-hidden="true" />
-                </div>
-                <h3 className="mt-4 font-serif text-2xl font-semibold text-[#F7F4EE]">
-                  The Sky Yard Destination
-                </h3>
-                <p className="mt-2 max-w-sm text-xs leading-relaxed text-[#EDE6E1]/80">
-                  Embed your verified Google Maps coordinates or interactive
-                  directions link here once the venue address is finalized.
-                </p>
+              <div className="relative flex-1 min-h-[280px] sm:min-h-[340px]">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d54935.35238563986!2d76.71469614863283!3d30.621004499999994!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390feb9988931c2f%3A0xed6e9a50e2132154!2sThe%20Sky%20Yard!5e0!3m2!1sen!2sin!4v1798019486487!5m2!1sen!2sin"
+                  title="The Sky Yard Location Map — PR 7, Airport Lights Road, Zirakpur"
+                  className="absolute inset-0 h-full w-full border-0"
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                />
               </div>
 
-              <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 border-t border-[#C08A56]/30 pt-4 text-xs text-[#DFBF9B]/80">
-                <span>Fine Dine ✦ Bar ✦ Lounge ✦ Cafe</span>
-                <span>Placeholder Map Canvas</span>
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#C08A56]/30 px-5 py-3 text-xs text-[#DFBF9B]/85">
+                <span>PR 7, Airport Lights Road, Near Mohali</span>
+                <span>Zirakpur, Punjab – 140603</span>
               </div>
             </div>
           </Reveal>

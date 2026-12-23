@@ -82,7 +82,7 @@ export default function Footer() {
               Contact &amp; Hours
             </h3>
             <div className="space-y-2.5 text-sm text-[#EDE6E1]/80">
-              <p>Address Placeholder, Sky Yard Courtyard</p>
+              <p>PR 7, Airport Lights Road, Near Mohali, Zirakpur, Punjab – 140603</p>
               <p className="flex items-center gap-2">
                 <Phone className="h-3.5 w-3.5 text-[#C08A56]" aria-hidden="true" />
                 <a
@@ -127,7 +127,7 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[#C08A56]/25 pt-8 text-xs text-[#EDE6E1]/70 sm:flex-row">
-          <p>
+          <p suppressHydrationWarning>
             © {new Date().getFullYear()} The Sky Yard. Fine Dine ✦ Bar ✦ Lounge ✦ Cafe.
           </p>
 

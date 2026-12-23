@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import QRCode from "qrcode";
-import { QrCode, Search, Smartphone, X } from "lucide-react";
+import { QrCode, Search, Smartphone, X, Download } from "lucide-react";
 import Reveal from "@/app/components/Reveal";
 import { MENU_GROUPS } from "@/app/data/menuData";
 
@@ -35,12 +35,99 @@ function DietBadge({ diet }) {
 
 export default function Menu({ lanIp = "", initialDigitalMenu = false }) {
   const [qrSvg, setQrSvg] = useState("");
+  const [qrMenuUrl, setQrMenuUrl] = useState("");
+  const [downloadingQr, setDownloadingQr] = useState(false);
   const [menuStage, setMenuStage] = useState(
     initialDigitalMenu ? "splash" : "closed"
   ); // "closed" | "splash" | "menu"
   const [activeGroup, setActiveGroup] = useState("all");
   const [dietFilter, setDietFilter] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
+
+  const handleDownloadQr = async () => {
+    if (!qrMenuUrl || downloadingQr) return;
+    setDownloadingQr(true);
+    try {
+      const qrDataUrl = await QRCode.toDataURL(qrMenuUrl, {
+        width: 720,
+        margin: 2,
+        color: {
+          dark: "#25311F",
+          light: "#F7F4EE",
+        },
+      });
+
+      const canvas = document.createElement("canvas");
+      canvas.width = 1000;
+      canvas.height = 1240;
+      const ctx = canvas.getContext("2d");
+
+      if (!ctx) {
+        const fallbackLink = document.createElement("a");
+        fallbackLink.href = qrDataUrl;
+        fallbackLink.download = "the-sky-yard-menu-qr.png";
+        fallbackLink.click();
+        return;
+      }
+
+      // Deep Forest Green Card Background
+      ctx.fillStyle = "#25311F";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Natural Oak Outer Border
+      ctx.strokeStyle = "#C08A56";
+      ctx.lineWidth = 6;
+      ctx.strokeRect(36, 36, canvas.width - 72, canvas.height - 72);
+
+      // Header Label
+      ctx.fillStyle = "#DFBF9B";
+      ctx.textAlign = "center";
+      ctx.font = "600 28px sans-serif";
+      ctx.fillText("SCAN FOR DIGITAL MENU", canvas.width / 2, 128);
+
+      // QR Ivory Frame
+      const qrBoxSize = 680;
+      const qrBoxX = (canvas.width - qrBoxSize) / 2;
+      const qrBoxY = 180;
+      ctx.fillStyle = "#DFBF9B";
+      ctx.fillRect(qrBoxX - 18, qrBoxY - 18, qrBoxSize + 36, qrBoxSize + 36);
+
+      const qrImg = new window.Image();
+      await new Promise((resolve, reject) => {
+        qrImg.onload = resolve;
+        qrImg.onerror = reject;
+        qrImg.src = qrDataUrl;
+      });
+      ctx.drawImage(qrImg, qrBoxX, qrBoxY, qrBoxSize, qrBoxSize);
+
+      // Brand Footer Text
+      ctx.fillStyle = "#DFBF9B";
+      ctx.font = "600 58px Georgia, serif";
+      ctx.fillText("THE SKY YARD", canvas.width / 2, 995);
+
+      ctx.fillStyle = "#EDE6E1";
+      ctx.font = "500 24px sans-serif";
+      ctx.fillText(
+        "GARDEN  •  LOUNGE  •  SOCIAL DINING",
+        canvas.width / 2,
+        1055
+      );
+
+      ctx.fillStyle = "#C08A56";
+      ctx.font = "400 22px sans-serif";
+      ctx.fillText("Point your camera at the QR code to view the menu", canvas.width / 2, 1125);
+
+      const pngUrl = canvas.toDataURL("image/png");
+      const link = document.createElement("a");
+      link.href = pngUrl;
+      link.download = "the-sky-yard-menu-qr.png";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    } finally {
+      setDownloadingQr(false);
+    }
+  };
 
   const openDigitalMenu = (groupId) => {
     setActiveGroup(groupId || "all");
@@ -75,6 +162,7 @@ export default function Menu({ lanIp = "", initialDigitalMenu = false }) {
         ? `${window.location.protocol}//${lanIp}${port}`
         : window.location.origin;
     const menuUrl = `${origin}?menu=digital`;
+    setQrMenuUrl(menuUrl);
 
     QRCode.toString(
       menuUrl,
@@ -243,6 +331,16 @@ export default function Menu({ lanIp = "", initialDigitalMenu = false }) {
                 Point your phone camera at this QR code to display the complete
                 menu on your screen.
               </p>
+
+              <button
+                type="button"
+                onClick={handleDownloadQr}
+                disabled={!qrMenuUrl || downloadingQr}
+                className="mt-5 inline-flex w-full min-h-[44px] items-center justify-center gap-2 rounded-full border border-[#DFBF9B]/60 bg-[#6C824B] px-5 py-2.5 text-xs font-semibold tracking-[0.16em] uppercase text-[#F7F4EE] transition-colors hover:bg-[#5b6f3e] hover:border-[#DFBF9B] disabled:opacity-60 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DFBF9B] cursor-pointer"
+              >
+                <Download className="h-4 w-4" aria-hidden="true" />
+                <span>{downloadingQr ? "Preparing..." : "Download Menu QR"}</span>
+              </button>
             </div>
           </Reveal>
         </div>

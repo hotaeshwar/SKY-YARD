@@ -60,8 +60,10 @@ export default function RootLayout({ children }) {
     telephone: "+91 6284 359 871",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Address Placeholder, Sky Yard Avenue",
-      addressLocality: "City Placeholder",
+      streetAddress: "PR 7, Airport Lights Road, Near Mohali",
+      addressLocality: "Zirakpur",
+      addressRegion: "Punjab",
+      postalCode: "140603",
       addressCountry: "IN",
     },
     openingHoursSpecification: [
@@ -83,7 +85,7 @@ export default function RootLayout({ children }) {
   };
 
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
