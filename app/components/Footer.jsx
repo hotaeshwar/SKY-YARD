@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowUp, Facebook, Instagram, Mail, Phone } from "lucide-react";
+import { ArrowUp, Facebook, Instagram, Phone } from "lucide-react";
 import { scrollToSection } from "@/app/lib/scroll";
 
 const QUICK_LINKS = [
@@ -91,10 +91,6 @@ export default function Footer() {
                 >
                   +91 6284 359 871
                 </a>
-              </p>
-              <p className="flex items-center gap-2">
-                <Mail className="h-3.5 w-3.5 text-[#C08A56]" aria-hidden="true" />
-                <span>hello@theskyyard.example.com</span>
               </p>
               <p className="text-xs text-[#DFBF9B]/75">
                 Daily: 11:00 AM – 11:30 PM

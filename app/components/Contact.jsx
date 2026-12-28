@@ -1,4 +1,4 @@
-import { Clock, Facebook, Mail, MapPin, Phone, Instagram, Globe } from "lucide-react";
+import { Clock, MapPin, Phone } from "lucide-react";
 import Reveal from "@/app/components/Reveal";
 
 export default function Contact() {
@@ -59,7 +59,7 @@ export default function Contact() {
                 </p>
               </div>
 
-              <div className="rounded-sm border border-[#C08A56]/35 bg-[#F7F4EE] p-5">
+              <div className="rounded-sm border border-[#C08A56]/35 bg-[#F7F4EE] p-5 sm:col-span-2">
                 <div className="flex items-center gap-2.5 text-[#6C824B]">
                   <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <h3 className="text-xs font-semibold tracking-[0.16em] uppercase text-[#25311F]">
@@ -84,47 +84,6 @@ export default function Contact() {
                     Message us on WhatsApp
                   </a>
                 </p>
-              </div>
-
-              <div className="rounded-sm border border-[#C08A56]/35 bg-[#F7F4EE] p-5">
-                <div className="flex items-center gap-2.5 text-[#6C824B]">
-                  <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <h3 className="text-xs font-semibold tracking-[0.16em] uppercase text-[#25311F]">
-                    Email &amp; Social
-                  </h3>
-                </div>
-                <p className="mt-2.5 text-sm text-[#262720]/85">
-                  hello@theskyyard.example.com
-                </p>
-                <div className="mt-3 flex flex-wrap items-center gap-3 text-xs text-[#6C824B]">
-                  <a
-                    href="https://www.instagram.com/theskyyardlounge"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 hover:underline"
-                  >
-                    <Instagram className="h-3.5 w-3.5" aria-hidden="true" />
-                    @theskyyardlounge
-                  </a>
-                  <a
-                    href="https://www.facebook.com/theskyyardlounge"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 hover:underline"
-                  >
-                    <Facebook className="h-3.5 w-3.5" aria-hidden="true" />
-                    Facebook
-                  </a>
-                  <a
-                    href="https://theskyyard.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 hover:underline"
-                  >
-                    <Globe className="h-3.5 w-3.5" aria-hidden="true" />
-                    theskyyard.com
-                  </a>
-                </div>
               </div>
             </div>
           </Reveal>
